@@ -33,7 +33,7 @@
     "@scalar/hono-api-reference": "^0.12.23",
     "cheerio": "^1.2.0",
     "dotenv": "^18.0.10",
-    "drizzle-orm": "1.0.0-rc.5",
+    "drizzle-orm": "1.0.0-rc.6",
     "hono": "^4.13.18",
     "mailgun.js": "^14.1.1",
     "mysql2": "^3.24.6",
