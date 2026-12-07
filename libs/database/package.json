@@ -25,7 +25,7 @@
     "@pinsquirrel/domain": "workspace:*",
     "drizzle-kit": "1.0.0-rc.5",
     "drizzle-orm": "1.0.0-rc.5",
-    "mysql2": "^3.24.6"
+    "mysql2": "^3.26.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
