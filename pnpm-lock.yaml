@@ -62,7 +62,7 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: '>=2.1.8'
-        version: 2.1.11(hono@4.13.19)
+        version: 2.1.11(hono@4.13.23)
       '@pinsquirrel/crypto':
         specifier: workspace:*
         version: link:../../libs/crypto
@@ -86,7 +86,7 @@ importers:
         version: 18.0.10
       hono:
         specifier: ^4.13.18
-        version: 4.13.19
+        version: 4.13.23
     devDependencies:
       '@tailwindcss/cli':
         specifier: ^4.3.5
@@ -152,14 +152,14 @@ importers:
   apps/hono:
     dependencies:
       '@hono/mcp':
-        specifier: ^0.3.5
-        version: 0.3.5(@modelcontextprotocol/sdk@1.32.2(supports-color@10.2.2)(zod@4.6.7))(hono-rate-limiter@0.5.4(hono@4.13.19))(hono@4.13.19)(zod@4.6.7)
+        specifier: ^0.4.0
+        version: 0.4.0(@modelcontextprotocol/sdk@1.32.2(supports-color@10.2.2)(zod@4.6.7))(hono-rate-limiter@0.5.4(hono@4.13.23))(hono@4.13.23)(zod@4.6.7)
       '@hono/node-server':
         specifier: '>=2.1.8'
-        version: 2.1.11(hono@4.13.19)
+        version: 2.1.11(hono@4.13.23)
       '@hono/zod-openapi':
-        specifier: ^1.6.3
-        version: 1.6.3(hono@4.13.19)(zod@4.6.7)
+        specifier: ^1.6.4
+        version: 1.6.4(hono@4.13.23)(zod@4.6.7)
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.2
         version: 1.32.2(supports-color@10.2.2)(zod@4.6.7)
@@ -185,8 +185,8 @@ importers:
         specifier: workspace:*
         version: link:../../libs/ui
       '@scalar/hono-api-reference':
-        specifier: ^0.12.23
-        version: 0.12.23(hono@4.13.19)
+        specifier: ^0.12.29
+        version: 0.12.29(hono@4.13.23)
       cheerio:
         specifier: ^1.2.0
         version: 1.2.0
@@ -195,16 +195,16 @@ importers:
         version: 18.0.10
       drizzle-orm:
         specifier: 1.0.0-rc.5
-        version: 1.0.0-rc.5(@types/pg@8.15.5)(mysql2@3.24.6(@types/node@26.6.6))(pg@8.16.3)(zod@4.6.7)
+        version: 1.0.0-rc.5(@types/pg@8.15.5)(mysql2@3.26.1(@types/node@26.6.6))(pg@8.16.3)(zod@4.6.7)
       hono:
         specifier: ^4.13.18
-        version: 4.13.19
+        version: 4.13.23
       mailgun.js:
         specifier: ^14.1.1
         version: 14.1.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       mysql2:
-        specifier: ^3.24.6
-        version: 3.24.6(@types/node@26.6.6)
+        specifier: ^3.26.1
+        version: 3.26.1(@types/node@26.6.6)
       pino:
         specifier: ^10.4.0
         version: 10.4.0
@@ -213,7 +213,7 @@ importers:
         version: 7.2.5
       undici:
         specifier: '>=8.12.4'
-        version: 8.13.0
+        version: 8.14.1
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -265,7 +265,7 @@ importers:
         version: 1.2.0
       undici:
         specifier: '>=8.12.4'
-        version: 8.13.0
+        version: 8.14.1
     devDependencies:
       '@types/node':
         specifier: ^26.6.6
@@ -317,13 +317,13 @@ importers:
         version: link:../domain
       drizzle-kit:
         specifier: 1.0.0-rc.5
-        version: 1.0.0-rc.5(drizzle-orm@1.0.0-rc.5(@types/pg@8.15.5)(mysql2@3.24.6(@types/node@26.6.6))(pg@8.16.3)(zod@4.6.7))
+        version: 1.0.0-rc.5(drizzle-orm@1.0.0-rc.5(@types/pg@8.15.5)(mysql2@3.26.1(@types/node@26.6.6))(pg@8.16.3)(zod@4.6.7))
       drizzle-orm:
         specifier: 1.0.0-rc.5
-        version: 1.0.0-rc.5(@types/pg@8.15.5)(mysql2@3.24.6(@types/node@26.6.6))(pg@8.16.3)(zod@4.6.7)
+        version: 1.0.0-rc.5(@types/pg@8.15.5)(mysql2@3.26.1(@types/node@26.6.6))(pg@8.16.3)(zod@4.6.7)
       mysql2:
-        specifier: ^3.24.6
-        version: 3.24.6(@types/node@26.6.6)
+        specifier: ^3.26.1
+        version: 3.26.1(@types/node@26.6.6)
     devDependencies:
       '@types/node':
         specifier: ^26.6.6
@@ -431,7 +431,7 @@ importers:
     dependencies:
       hono:
         specifier: ^4.13.18
-        version: 4.13.19
+        version: 4.13.23
     devDependencies:
       '@types/node':
         specifier: ^26.6.6
@@ -702,10 +702,10 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@hono/mcp@0.3.5':
-    resolution: {integrity: sha512-CquYSjbl9BuprbMMjvgO2owK7kdEA9wh2CJqAjn1Zk2QAM24y2OBSv5gz5O8jHCp39ae4dgIxOSonEVR+2PpJQ==}
+  '@hono/mcp@0.4.0':
+    resolution: {integrity: sha512-wRpk4sCU04xpW1HM7Ln6bHfp8pQypfn0pwt2uxB9f2YykqHRJo+gnJfO1kc2XVfBkwiF/s2ReI3TKIGd9xwfqw==}
     peerDependencies:
-      '@modelcontextprotocol/sdk': ^1.29.0
+      '@modelcontextprotocol/sdk': ^1.32.2
       hono: ^4.13.18
       hono-rate-limiter: ^0.5.4
       zod: ^3.25.0 || ^4.0.0
@@ -716,8 +716,8 @@ packages:
     peerDependencies:
       hono: ^4.13.18
 
-  '@hono/zod-openapi@1.6.3':
-    resolution: {integrity: sha512-VYR82Y60plu8g3pN60OUXMVKpmxh3R04Qs++3DY9vtwZ9/sA/BRY0PcRIR+Z37/3itWtM7pYwT9bKiH9JhqV6Q==}
+  '@hono/zod-openapi@1.6.4':
+    resolution: {integrity: sha512-lovYu5WjAAKLZA+wuTfEqQUpdLJK5TSlBQoQmNscoUd+Z0W1jf9cBBtS839oA/KXhLrUKQ/DN+70U5t20slzmw==}
     engines: {node: '>=16.0.0'}
     peerDependencies:
       hono: ^4.13.18
@@ -1265,26 +1265,26 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@scalar/client-side-rendering@0.4.22':
-    resolution: {integrity: sha512-7neipw+9bwNzHtEChMlFJkTFCKFbRg8W88MsWJBYH+wHhO6za/DzNu+sPdz0d+v85EMBKi/akoXgsZdya8vF7w==}
+  '@scalar/client-side-rendering@0.4.28':
+    resolution: {integrity: sha512-9ARwNLtOsF+FXfyMCaegV43CibNp8qfpMSMv9Bb6js63ROhDwykizJ1DUfExRGoL1u4UtUf91wpwW1H5QXA6nA==}
     engines: {node: '>=22'}
 
-  '@scalar/helpers@0.19.0':
-    resolution: {integrity: sha512-h2yJ2QD5Y41gKszVymILKVMCWfK2vpdsro3+rp8doqWWBN09kkWHmMXTJl9EyP/jgswxJhrnjECCAHqeAeSdvg==}
+  '@scalar/helpers@0.21.1':
+    resolution: {integrity: sha512-VrrDzr0hqZbz7MYwCCY98qPb4vYOFVborqqwmyFhtSpM7ETGLzIbyNFCYr9rk8bQvbov0FotiYXgfUBASduGog==}
     engines: {node: '>=22'}
 
-  '@scalar/hono-api-reference@0.12.23':
-    resolution: {integrity: sha512-fKbOBb9Q1uRw5P56EBgAD/32CVB3RsIylOqizC8Nztjc+WPsDDnHJZtg1p2iT1yPbshMhd3btXeS71tfLc3Hrg==}
+  '@scalar/hono-api-reference@0.12.29':
+    resolution: {integrity: sha512-bLN1yN3PNsJyeJVWTCgQ4MHyK7N8Ka61SPQvV/C1wMRh5orowJYdTUSFcIs9eCIKxY0z615RuMH/3p0KzFZDhg==}
     engines: {node: '>=22'}
     peerDependencies:
       hono: ^4.13.18
 
-  '@scalar/schemas@0.19.0':
-    resolution: {integrity: sha512-IZFZMj4HFSDtbZtNSFB896N2GpE5rSpYalXTJowXwX1VD9gyimD7rLBkYLYu+KgK1TF3xTeyyzW6Nn8xpjiuJw==}
+  '@scalar/schemas@0.22.2':
+    resolution: {integrity: sha512-LWGO/SIpQU5dp+axKRmwvPvGQy1fctiV2JGljnCo+0O86ccKTNcbr6R4atv4VdsR2LLsoNA2HjCcuDmh/KQDGw==}
     engines: {node: '>=22'}
 
-  '@scalar/types@0.31.0':
-    resolution: {integrity: sha512-PFNIaZymTaisk0OlTEsDzGBX/ilmR43IobsEGKbFReKWCdEpAKN4lnjZ/GuRD9B3iKMHDM52erP/kXkhrihszA==}
+  '@scalar/types@0.34.2':
+    resolution: {integrity: sha512-8dLigkQbwngZzClqP7RJngjeF/MpXjqfj/8Cfs3WJClJZcKC1dS1Dq4t00ZRLX5zmSRGAp/DZq9qH5wvVwENgQ==}
     engines: {node: '>=22'}
 
   '@scalar/validation@0.6.9':
@@ -2232,8 +2232,8 @@ packages:
       unstorage:
         optional: true
 
-  hono@4.13.19:
-    resolution: {integrity: sha512-KmXvQAXwcAHV+muzbIwoJ23niEB5nMoDVr9WcRkU8mvjUECm/1+7v4Jgp7P7a+H6MLFrh+vXrGonGrGS+RQfkA==}
+  hono@4.13.23:
+    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
     engines: {node: '>=16.9.0'}
 
   hookified@1.15.1:
@@ -2495,8 +2495,8 @@ packages:
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
-  mysql2@3.24.6:
-    resolution: {integrity: sha512-enu73KhbAua2L3dIxjc6qg6ZJ7H3pt1BImZASWNWY5xSsmJ1ZuUPULTDGXgmJbI61vb+nJAG19IZclIq19UidQ==}
+  mysql2@3.26.1:
+    resolution: {integrity: sha512-oaKGziozCVXn3/UQyGIvtSqdWyjbPx04+7/p9QAWOmPkUVSirQpzYaiT6stQys2dOeakrHvM4q46YUXpmUkt8w==}
     engines: {node: '>= 8.0'}
     peerDependencies:
       '@types/node': '>= 8'
@@ -2504,18 +2504,14 @@ packages:
   mz@2.7.0:
     resolution: {integrity: sha512-z81GNO7nnYMEhrGh9LeymoE4+Yr0Wn5McHIZMK5cfQCl+NDX08sCZgUc9/6MHni9IWuFLm1Z3HTCXu2z9fN62Q==}
 
-  named-placeholders@1.1.6:
-    resolution: {integrity: sha512-Tz09sEL2EEuv5fFowm419c1+a/jSMiBjI9gHxVLrVdbUkkNUUfjsVYs9pVZu5oCon/kmRh9TfLEObFtkVxmY0w==}
-    engines: {node: '>=8.0.0'}
-
   nanoid@3.3.18:
     resolution: {integrity: sha512-DTg4MJbGMWkfi6VZFdNt2/caMbQy4Ou+Op/hJQvGEWcnVfoA1QA+xzRKAzw9jD6+GVOOeYr/mIcuDSdug6F6+w==}
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
     hasBin: true
 
-  nanoid@5.1.16:
-    resolution: {integrity: sha512-kVrnsrJqMR8+oLJnGEmSWw9BivK5mt7H3FZatVRjrc5wGqFYuBxX1yG7+A7Gi5AefkX6t/oCkizcQgpu0cY1dQ==}
-    engines: {node: ^18 || >=20}
+  nanoid@6.0.2:
+    resolution: {integrity: sha512-hIvVOb9Qr1p/9CNNLOe0OlWvgx/ziTsVwKN/GDSsuArN2K0wDiafP3s0SWmsm7o2BdnyS8Z9Z64NFBUbn6ziBg==}
+    engines: {node: ^22 || ^24 || >=26}
     hasBin: true
 
   natural-compare@1.4.0:
@@ -2554,8 +2550,8 @@ packages:
   once@1.4.0:
     resolution: {integrity: sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==}
 
-  openapi3-ts@4.6.1:
-    resolution: {integrity: sha512-XW9MOldkhoICNeXVzzmXzmOW5G73ppOEGmh7fLCqHjgfdEYCGGN+00MlVCeUZgovjjfC56j9tvtDt1zGabNjjA==}
+  openapi3-ts@4.6.2:
+    resolution: {integrity: sha512-gyyil3DweqhXiEhTqtAs9wwRLfWHmetwhI4kmM5Rn0d6gtmK863Ki7qqbQnp9+Wwlqoe3B1LFWj7kMp5ctE4rQ==}
 
   optionator@0.9.4:
     resolution: {integrity: sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==}
@@ -2846,8 +2842,8 @@ packages:
     resolution: {integrity: sha512-UcjcJOWknrNkF6PLX83qcHM6KHgVKNkV62Y8a5uYDVv9ydGQVwAHMKqHdJje1VTWpljG0WYpCDhrCdAOYH4TWg==}
     engines: {node: '>= 10.x'}
 
-  sql-escaper@1.5.2:
-    resolution: {integrity: sha512-6CKD38c31SENivxOADeMNLdukOnUxUcflKtzVWzace7Riv1v7cAEym5Cx9Q7gYZ3ezIJI7ZpqecQq8cqNeSSFg==}
+  sql-escaper@1.10.3:
+    resolution: {integrity: sha512-X0fuDP95fXheQgq5AH0QwMQi8gQzcxioWIYft3SJLvJaCdSNAHkHQ6pPEKYQc/F6BnJpz+ybPYMNBSFEM7V7sw==}
     engines: {bun: '>=1.0.0', deno: '>=2.0.0', node: '>=12.0.0'}
 
   statuses@2.0.2:
@@ -3002,8 +2998,8 @@ packages:
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
-  undici@8.13.0:
-    resolution: {integrity: sha512-mxbeyRlRhHUTWE1zf/FwDOXTKMhE1vMQRz/o2oOir/5fIWsB79TeZrByMkj019EdDuxPg03jprCjFLxLkmxTCQ==}
+  undici@8.14.1:
+    resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
     engines: {node: '>=22.19.0'}
 
   unpipe@1.0.0:
@@ -3187,7 +3183,7 @@ snapshots:
 
   '@asteasolutions/zod-to-openapi@9.1.0(zod@4.6.7)':
     dependencies:
-      openapi3-ts: 4.6.1
+      openapi3-ts: 4.6.2
       zod: 4.6.7
 
   '@babel/helper-string-parser@7.29.14': {}
@@ -3331,29 +3327,29 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@hono/mcp@0.3.5(@modelcontextprotocol/sdk@1.32.2(supports-color@10.2.2)(zod@4.6.7))(hono-rate-limiter@0.5.4(hono@4.13.19))(hono@4.13.19)(zod@4.6.7)':
+  '@hono/mcp@0.4.0(@modelcontextprotocol/sdk@1.32.2(supports-color@10.2.2)(zod@4.6.7))(hono-rate-limiter@0.5.4(hono@4.13.23))(hono@4.13.23)(zod@4.6.7)':
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.2(supports-color@10.2.2)(zod@4.6.7)
-      hono: 4.13.19
-      hono-rate-limiter: 0.5.4(hono@4.13.19)
+      hono: 4.13.23
+      hono-rate-limiter: 0.5.4(hono@4.13.23)
       pkce-challenge: 5.0.1
       zod: 4.6.7
 
-  '@hono/node-server@2.1.11(hono@4.13.19)':
+  '@hono/node-server@2.1.11(hono@4.13.23)':
     dependencies:
-      hono: 4.13.19
+      hono: 4.13.23
 
-  '@hono/zod-openapi@1.6.3(hono@4.13.19)(zod@4.6.7)':
+  '@hono/zod-openapi@1.6.4(hono@4.13.23)(zod@4.6.7)':
     dependencies:
       '@asteasolutions/zod-to-openapi': 9.1.0(zod@4.6.7)
-      '@hono/zod-validator': 0.9.1(hono@4.13.19)(zod@4.6.7)
-      hono: 4.13.19
-      openapi3-ts: 4.6.1
+      '@hono/zod-validator': 0.9.1(hono@4.13.23)(zod@4.6.7)
+      hono: 4.13.23
+      openapi3-ts: 4.6.2
       zod: 4.6.7
 
-  '@hono/zod-validator@0.9.1(hono@4.13.19)(zod@4.6.7)':
+  '@hono/zod-validator@0.9.1(hono@4.13.23)(zod@4.6.7)':
     dependencies:
-      hono: 4.13.19
+      hono: 4.13.23
       zod: 4.6.7
 
   '@humanfs/core@0.19.2':
@@ -3407,7 +3403,7 @@ snapshots:
 
   '@modelcontextprotocol/sdk@1.32.2(supports-color@10.2.2)(zod@4.6.7)':
     dependencies:
-      '@hono/node-server': 2.1.11(hono@4.13.19)
+      '@hono/node-server': 2.1.11(hono@4.13.23)
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       content-type: 1.0.5
@@ -3417,7 +3413,7 @@ snapshots:
       eventsource-parser: 3.1.1
       express: 5.3.0(supports-color@10.2.2)
       express-rate-limit: 8.7.1(express@5.3.0(supports-color@10.2.2))(supports-color@10.2.2)
-      hono: 4.13.19
+      hono: 4.13.23
       jose: 6.2.13
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.1
@@ -3689,30 +3685,30 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.68.4':
     optional: true
 
-  '@scalar/client-side-rendering@0.4.22':
+  '@scalar/client-side-rendering@0.4.28':
     dependencies:
-      '@scalar/helpers': 0.19.0
-      '@scalar/schemas': 0.19.0
-      '@scalar/types': 0.31.0
+      '@scalar/helpers': 0.21.1
+      '@scalar/schemas': 0.22.2
+      '@scalar/types': 0.34.2
       '@scalar/validation': 0.6.9
 
-  '@scalar/helpers@0.19.0': {}
+  '@scalar/helpers@0.21.1': {}
 
-  '@scalar/hono-api-reference@0.12.23(hono@4.13.19)':
+  '@scalar/hono-api-reference@0.12.29(hono@4.13.23)':
     dependencies:
-      '@scalar/client-side-rendering': 0.4.22
-      hono: 4.13.19
+      '@scalar/client-side-rendering': 0.4.28
+      hono: 4.13.23
 
-  '@scalar/schemas@0.19.0':
+  '@scalar/schemas@0.22.2':
     dependencies:
-      '@scalar/helpers': 0.19.0
-      '@scalar/types': 0.31.0
+      '@scalar/helpers': 0.21.1
+      '@scalar/types': 0.34.2
       '@scalar/validation': 0.6.9
 
-  '@scalar/types@0.31.0':
+  '@scalar/types@0.34.2':
     dependencies:
-      '@scalar/helpers': 0.19.0
-      nanoid: 5.1.16
+      '@scalar/helpers': 0.21.1
+      nanoid: 6.0.2
       type-fest: 5.10.0
       zod: 4.6.7
 
@@ -4115,7 +4111,7 @@ snapshots:
       parse5: 7.3.0
       parse5-htmlparser2-tree-adapter: 7.1.0
       parse5-parser-stream: 7.1.2
-      undici: 8.13.0
+      undici: 8.14.1
       whatwg-mimetype: 4.0.0
 
   chokidar@5.0.0:
@@ -4212,14 +4208,14 @@ snapshots:
 
   dotenv@18.0.10: {}
 
-  drizzle-kit@1.0.0-rc.5(drizzle-orm@1.0.0-rc.5(@types/pg@8.15.5)(mysql2@3.24.6(@types/node@26.6.6))(pg@8.16.3)(zod@4.6.7)):
+  drizzle-kit@1.0.0-rc.5(drizzle-orm@1.0.0-rc.5(@types/pg@8.15.5)(mysql2@3.26.1(@types/node@26.6.6))(pg@8.16.3)(zod@4.6.7)):
     optionalDependencies:
-      drizzle-orm: 1.0.0-rc.5(@types/pg@8.15.5)(mysql2@3.24.6(@types/node@26.6.6))(pg@8.16.3)(zod@4.6.7)
+      drizzle-orm: 1.0.0-rc.5(@types/pg@8.15.5)(mysql2@3.26.1(@types/node@26.6.6))(pg@8.16.3)(zod@4.6.7)
 
-  drizzle-orm@1.0.0-rc.5(@types/pg@8.15.5)(mysql2@3.24.6(@types/node@26.6.6))(pg@8.16.3)(zod@4.6.7):
+  drizzle-orm@1.0.0-rc.5(@types/pg@8.15.5)(mysql2@3.26.1(@types/node@26.6.6))(pg@8.16.3)(zod@4.6.7):
     optionalDependencies:
       '@types/pg': 8.15.5
-      mysql2: 3.24.6(@types/node@26.6.6)
+      mysql2: 3.26.1(@types/node@26.6.6)
       pg: 8.16.3
       zod: 4.6.7
 
@@ -4567,11 +4563,11 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  hono-rate-limiter@0.5.4(hono@4.13.19):
+  hono-rate-limiter@0.5.4(hono@4.13.23):
     dependencies:
-      hono: 4.13.19
+      hono: 4.13.23
 
-  hono@4.13.19: {}
+  hono@4.13.23: {}
 
   hookified@1.15.1: {}
 
@@ -4786,7 +4782,7 @@ snapshots:
 
   ms@2.1.3: {}
 
-  mysql2@3.24.6(@types/node@26.6.6):
+  mysql2@3.26.1(@types/node@26.6.6):
     dependencies:
       '@types/node': 26.6.6
       aws-ssl-profiles: 1.1.2
@@ -4794,8 +4790,7 @@ snapshots:
       iconv-lite: 0.7.3
       long: 5.3.2
       lru.min: 1.1.5
-      named-placeholders: 1.1.6
-      sql-escaper: 1.5.2
+      sql-escaper: 1.10.3
 
   mz@2.7.0:
     dependencies:
@@ -4803,13 +4798,9 @@ snapshots:
       object-assign: 4.1.1
       thenify-all: 1.6.0
 
-  named-placeholders@1.1.6:
-    dependencies:
-      lru.min: 1.1.5
-
   nanoid@3.3.18: {}
 
-  nanoid@5.1.16: {}
+  nanoid@6.0.2: {}
 
   natural-compare@1.4.0: {}
 
@@ -4839,7 +4830,7 @@ snapshots:
     dependencies:
       wrappy: 1.0.2
 
-  openapi3-ts@4.6.1:
+  openapi3-ts@4.6.2:
     dependencies:
       yaml: 2.9.1
 
@@ -5212,7 +5203,7 @@ snapshots:
 
   split2@4.2.0: {}
 
-  sql-escaper@1.5.2: {}
+  sql-escaper@1.10.3: {}
 
   statuses@2.0.2: {}
 
@@ -5366,7 +5357,7 @@ snapshots:
 
   undici-types@8.9.0: {}
 
-  undici@8.13.0: {}
+  undici@8.14.1: {}
 
   unpipe@1.0.0: {}
 
