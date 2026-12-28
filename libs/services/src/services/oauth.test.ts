@@ -2662,7 +2662,7 @@ describe('OAuthService.reconcileStaticClients', () => {
     vi.mocked(ctx.clientRepository.create).mockImplementation(data =>
       data.clientId === 'broken-connector'
         ? Promise.reject(broken)
-        : Promise.resolve(makeClient(data as OAuthClient))
+        : Promise.resolve(makeClient(data))
     )
 
     const failures = await ctx.service.reconcileStaticClients([
