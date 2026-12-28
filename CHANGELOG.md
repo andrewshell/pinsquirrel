@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.11.3](https://github.com/andrewshell/pinsquirrel/compare/v3.11.2...v3.11.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** clear all open Dependabot alerts ([6bdcbd3](https://github.com/andrewshell/pinsquirrel/commit/6bdcbd36cc42d7ccfa6e7e7e7529b8b6e811560e))
+* **deps:** clear all open Dependabot alerts ([2ad533b](https://github.com/andrewshell/pinsquirrel/commit/2ad533b42b7072a7727d01081d23c8812cb584e1))
+
 ## [3.11.2](https://github.com/andrewshell/pinsquirrel/compare/v3.11.1...v3.11.2) (2026-11-23)
 
 
