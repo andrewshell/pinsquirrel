@@ -154,13 +154,13 @@ importers:
     dependencies:
       '@hono/mcp':
         specifier: ^0.4.2
-        version: 0.4.3(@modelcontextprotocol/sdk@1.32.3(supports-color@11.0.0)(zod@4.6.7))(hono-rate-limiter@0.5.4(hono@4.13.28))(hono@4.13.28)(zod@4.6.7)
+        version: 0.4.2(@modelcontextprotocol/sdk@1.32.3(supports-color@11.0.0)(zod@4.6.7))(hono-rate-limiter@0.5.4(hono@4.13.28))(hono@4.13.28)(zod@4.6.7)
       '@hono/node-server':
         specifier: '>=2.1.8'
         version: 2.2.0(hono@4.13.28)
       '@hono/zod-openapi':
         specifier: ^1.7.0
-        version: 1.7.1(hono@4.13.28)(zod@4.6.7)
+        version: 1.7.0(hono@4.13.28)(zod@4.6.7)
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.3
         version: 1.32.3(supports-color@11.0.0)(zod@4.6.7)
@@ -702,8 +702,8 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@hono/mcp@0.4.3':
-    resolution: {integrity: sha512-JFtF+FnYlDDS+u9+fLM+YgUpJCMm90X4r6OFL9lcVBwkCutIhmne1tkBn7ZfAwQzXq88dTF2c41+OGXwZu3XIw==}
+  '@hono/mcp@0.4.2':
+    resolution: {integrity: sha512-1MMV44C1bjSEbK+LbVE334IDrTVTNeGw+KuLWcAQdS3okRYtlUDQikOvYvIA/RVhLuP5wLFtVDeSa7QB2sa5xw==}
     peerDependencies:
       '@modelcontextprotocol/sdk': ^1.32.2
       hono: ^4.13.26
@@ -716,8 +716,8 @@ packages:
     peerDependencies:
       hono: ^4.13.26
 
-  '@hono/zod-openapi@1.7.1':
-    resolution: {integrity: sha512-gUPCziW7Aq+t2W1axxj4q6KtJGTiRCuNVEf0WIofAbgFKmyorBWXxpgxfbaHosbWkQZDGmXJ0Rd53swdD1lvkA==}
+  '@hono/zod-openapi@1.7.0':
+    resolution: {integrity: sha512-D+RiCtLq3mMAgbxBnIggm/e8gXaT3vyN7YWmW2VqCVm9k2VZuFMSHB+5IEQ7CjdUbUzDBXco7LLLvZbTw6HVGg==}
     engines: {node: '>=16.0.0'}
     peerDependencies:
       hono: ^4.13.26
@@ -1747,6 +1747,7 @@ packages:
 
   drizzle-kit@1.0.0-rc.5:
     resolution: {integrity: sha512-8glQN7iFK3e1aOIoRit1NtslcsqE/rnlqNw/1jUC5Ph4RFVh/E5Jricxd6Nu2ugj2HlFZlZ6O4006AwqJ9e24g==}
+    hasBin: true
     peerDependencies:
       drizzle-orm: '>=1.0.0-rc.5'
     peerDependenciesMeta:
@@ -1970,6 +1971,7 @@ packages:
 
   eslint-config-prettier@10.2.0:
     resolution: {integrity: sha512-cHIX3FC55lfB6ZTW6Gim/z4/y5kXu+GMGvlU8TJ6QzZFMs3M4SPiUvTx1jp8F7lE/hPv0pXAB3J7AcBo/DINvA==}
+    hasBin: true
     peerDependencies:
       eslint: '>=7.0.0'
 
@@ -2002,6 +2004,7 @@ packages:
   eslint@10.17.0:
     resolution: {integrity: sha512-R1P81bAAOJ6qFbOHejCVcrTNSYJkXGLeCbl5Uv6nCUmJwZ5VhCMp/69aFerVxFLe2hfD14vudMFsI9JeLmoMgQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+    hasBin: true
     peerDependencies:
       jiti: '*'
     peerDependenciesMeta:
@@ -2875,6 +2878,7 @@ packages:
   tsup@9.0.0:
     resolution: {integrity: sha512-DHgb0bfo2gFKybOa8dRFMiHSqzWWhMkfNK0f902VVquWQtDBWExNgidHszjjDKaFd12pWPgzumpWf9nGr3gzFg==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
+    hasBin: true
     peerDependencies:
       '@microsoft/api-extractor': ^7.36.0
       '@swc/core': ^1
@@ -2994,6 +2998,7 @@ packages:
   vitest@5.1.2:
     resolution: {integrity: sha512-VIa2wXV208WraXUbzH+dQUrGcFpPuaiRA8HlhXS8R6/sy9cynw6OMqGj8fmAlH1hot7huTCtWUE14+FdXU3eLw==}
     engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
+    hasBin: true
     peerDependencies:
       '@edge-runtime/vm': '*'
       '@opentelemetry/api': ^1.9.0
@@ -3246,7 +3251,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@hono/mcp@0.4.3(@modelcontextprotocol/sdk@1.32.3(supports-color@11.0.0)(zod@4.6.7))(hono-rate-limiter@0.5.4(hono@4.13.28))(hono@4.13.28)(zod@4.6.7)':
+  '@hono/mcp@0.4.2(@modelcontextprotocol/sdk@1.32.3(supports-color@11.0.0)(zod@4.6.7))(hono-rate-limiter@0.5.4(hono@4.13.28))(hono@4.13.28)(zod@4.6.7)':
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.3(supports-color@11.0.0)(zod@4.6.7)
       hono: 4.13.28
@@ -3258,7 +3263,7 @@ snapshots:
     dependencies:
       hono: 4.13.28
 
-  '@hono/zod-openapi@1.7.1(hono@4.13.28)(zod@4.6.7)':
+  '@hono/zod-openapi@1.7.0(hono@4.13.28)(zod@4.6.7)':
     dependencies:
       '@asteasolutions/zod-to-openapi': 9.1.0(zod@4.6.7)
       '@hono/zod-validator': 0.9.3(hono@4.13.28)(zod@4.6.7)

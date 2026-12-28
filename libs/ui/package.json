@@ -20,7 +20,7 @@
     "test:coverage": "vitest --run --coverage --passWithNoTests"
   },
   "dependencies": {
-    "hono": "^4.13.26"
+    "hono": "^5.0.5"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
