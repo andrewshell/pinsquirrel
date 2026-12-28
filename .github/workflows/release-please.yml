@@ -43,6 +43,9 @@ jobs:
       ${{ !cancelled() && (needs.release-please.outputs.root_released == 'true'
       || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
+    # A release takes about 3 minutes. The emulated arm64 build has hung after a
+    # QEMU crash, and the default limit is 6 hours. Re-run the job if it does.
+    timeout-minutes: 15
     environment: release
     permissions:
       contents: read
