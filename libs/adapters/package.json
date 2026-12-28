@@ -1,6 +1,6 @@
 {
   "name": "@pinsquirrel/adapters",
-  "version": "3.11.3",
+  "version": "3.11.4",
   "description": "Infrastructure adapters for external services and libraries",
   "type": "module",
   "main": "./src/index.ts",
