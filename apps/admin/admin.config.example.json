@@ -4,7 +4,7 @@
     {
       "name": "dev",
       "label": "Development",
-      "databaseUrl": "mysql://pinsquirrel:pinsquirrel@localhost:3306/pinsquirrel",
+      "databaseUrl": "mysql://pinsquirrel:pinsquirrel@localhost:3306/pinsquirrel?allowPublicKeyRetrieval=true",
       "siteUrl": "http://localhost:8100",
       "mailgun": {
         "apiKey": "key-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
