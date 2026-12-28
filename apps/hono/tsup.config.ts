@@ -21,10 +21,10 @@ export default defineConfig({
   // (mysql2's `require('buffer')` becomes an unsupported dynamic require).
   external: [
     '@modelcontextprotocol/sdk',
-    'cheerio',
     'drizzle-orm',
     'mailgun.js',
     'mysql2',
+    'parse5',
     'pino',
     'undici',
     'zod',
