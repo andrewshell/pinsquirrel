@@ -129,14 +129,12 @@ interface SessionVariables {
   authUser: User | undefined
 }
 
-// Extend Hono's context types
-declare module 'hono' {
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-  interface ContextVariableMap extends SessionVariables {}
-}
+// Passed explicitly rather than merged into Hono's `ContextVariableMap`: in
+// Hono 5 that merge is lost or kept depending on the order files are compiled.
+type SessionEnv = { Variables: SessionVariables }
 
 // Create session middleware
-export function sessionMiddleware(): MiddlewareHandler {
+export function sessionMiddleware(): MiddlewareHandler<SessionEnv> {
   return async (c, next) => {
     const cookieName = sessionCookieName()
     const current = getCookie(c, cookieName)
@@ -332,7 +330,9 @@ export function sessionMiddleware(): MiddlewareHandler {
  * user lookup to one query per request and removes the unreachable null check
  * that every handler carried.
  */
-export function requireAuth(redirectTo = '/signin'): MiddlewareHandler {
+export function requireAuth(
+  redirectTo = '/signin'
+): MiddlewareHandler<SessionEnv> {
   return async (c, next) => {
     const sessionManager = c.get('sessionManager')
 
@@ -373,7 +373,7 @@ export function requireAuth(redirectTo = '/signin'): MiddlewareHandler {
 
 // Helper to get session manager from context
 export function getSessionManager(c: Context): SessionManager {
-  return c.get('sessionManager')
+  return (c as Context<SessionEnv>).get('sessionManager')
 }
 
 /**
@@ -385,7 +385,7 @@ export function getSessionManager(c: Context): SessionManager {
  * condition to handle.
  */
 export function getAuthUser(c: Context): User {
-  const user = c.get('authUser')
+  const user = (c as Context<SessionEnv>).get('authUser')
   if (!user) {
     throw new Error(
       'getAuthUser() called on a route that is not behind requireAuth()'
