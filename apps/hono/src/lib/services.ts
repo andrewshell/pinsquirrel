@@ -1,4 +1,4 @@
-import { CheerioHtmlParser, NodeHttpFetcher } from '@pinsquirrel/adapters'
+import { Parse5HtmlParser, NodeHttpFetcher } from '@pinsquirrel/adapters'
 import { createEmailSealer } from '@pinsquirrel/crypto'
 import type { EmailService } from '@pinsquirrel/domain'
 import { MailgunEmailService } from '@pinsquirrel/mailgun'
@@ -31,7 +31,7 @@ import {
 } from './db'
 
 // Create utility instances for metadata service
-const htmlParser = new CheerioHtmlParser()
+const htmlParser = new Parse5HtmlParser()
 const httpFetcher = new NodeHttpFetcher()
 
 // Create the email service if Mailgun is configured. Without it every send

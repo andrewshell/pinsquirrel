@@ -1,4 +1,5 @@
-import { load } from 'cheerio'
+import { elementsIn } from '@pinsquirrel/adapters'
+import { parse, serialize } from 'parse5'
 import TurndownService from 'turndown'
 
 export function prefersMarkdown(acceptHeader: string | undefined): boolean {
@@ -35,11 +36,18 @@ const turndown = new TurndownService({
   codeBlockStyle: 'fenced',
 })
 
+const NON_CONTENT_TAGS = new Set(['script', 'style', 'noscript'])
+
 export function htmlToMarkdown(html: string): string {
-  const $ = load(html)
-  $('script, style, noscript').remove()
-  const root = $('main').first()
-  const subtree = root.length > 0 ? root : $('body')
-  const inner = subtree.html() ?? ''
-  return turndown.turndown(inner).trim()
+  const elements = [...elementsIn(parse(html))]
+  for (const element of elements) {
+    element.childNodes = element.childNodes.filter(
+      child => !NON_CONTENT_TAGS.has(child.nodeName)
+    )
+  }
+  // parse() always supplies a body, except in a frameset document.
+  const root =
+    elements.find(element => element.tagName === 'main') ??
+    elements.find(element => element.tagName === 'body')
+  return root ? turndown.turndown(serialize(root)).trim() : ''
 }

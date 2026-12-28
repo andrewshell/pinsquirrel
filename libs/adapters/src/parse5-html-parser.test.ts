@@ -1,11 +1,11 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { CheerioHtmlParser } from './cheerio-html-parser.js'
+import { Parse5HtmlParser } from './parse5-html-parser.js'
 
-describe('CheerioHtmlParser', () => {
-  let parser: CheerioHtmlParser
+describe('Parse5HtmlParser', () => {
+  let parser: Parse5HtmlParser
 
   beforeEach(() => {
-    parser = new CheerioHtmlParser()
+    parser = new Parse5HtmlParser()
   })
 
   it('should extract title and description', () => {
@@ -81,6 +81,41 @@ describe('CheerioHtmlParser', () => {
     expect(result).toEqual({
       title: 'Title with spaces',
       description: 'Description with spaces',
+    })
+  })
+
+  // The page comes from whatever URL a user typed, so its shape is hostile
+  // until proven otherwise. Both of these once took the event loop or the
+  // parse down with them.
+  it('reads the title of a deeply nested page without stalling', () => {
+    const html = '<title>Deep</title>' + '<b>'.repeat(150_000)
+
+    const start = performance.now()
+    const result = parser.parseMetadata(html)
+
+    expect(result).toEqual({ title: 'Deep' })
+    // Linear work takes a fraction of a second; quadratic took over ten.
+    expect(performance.now() - start).toBeLessThan(3000)
+  }, 60_000)
+
+  it('survives consecutive low surrogates', () => {
+    const html = '<title>Odd \uDC00\uDC00 text</title>'
+
+    expect(parser.parseMetadata(html).title).toMatch(/^Odd .* text$/)
+  })
+
+  it('takes the first title and the first matching description', () => {
+    const html = `
+      <title>First</title>
+      <meta name="keywords" content="not this">
+      <meta name="description" content="One">
+      <meta name="description" content="Two">
+      <title>Second</title>
+    `
+
+    expect(parser.parseMetadata(html)).toEqual({
+      title: 'First',
+      description: 'One',
     })
   })
 })

@@ -104,6 +104,14 @@ describe('htmlToMarkdown', () => {
     expect(md).not.toContain('Please enable JavaScript')
   })
 
+  it('leaves no gap in a sentence where a <noscript> was', () => {
+    const md = htmlToMarkdown(
+      fullPage('<p>before<noscript><p>fallback</p></noscript> after</p>')
+    )
+
+    expect(md).toBe('before after')
+  })
+
   it('falls back to <body> when <main> is absent', () => {
     const md = htmlToMarkdown(
       '<!doctype html><html><body><h1>No Main</h1><p>Text</p></body></html>'
