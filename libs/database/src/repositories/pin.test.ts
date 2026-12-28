@@ -77,7 +77,7 @@ describe('DrizzlePinRepository - Integration Tests', () => {
 
   const TEST_DATABASE_URL =
     process.env.TEST_DATABASE_URL ||
-    'mysql://pinsquirrel:pinsquirrel@localhost:3306/pinsquirrel_test'
+    'mysql://pinsquirrel:pinsquirrel@localhost:3306/pinsquirrel_test?allowPublicKeyRetrieval=true'
 
   beforeAll(() => {
     // Create test database connection

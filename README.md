@@ -125,7 +125,7 @@ cp apps/hono/.env.example apps/hono/.env
 The default database connection works with `pnpm db:up`:
 
 ```
-DATABASE_URL=mysql://pinsquirrel:pinsquirrel@localhost:3306/pinsquirrel
+DATABASE_URL=mysql://pinsquirrel:pinsquirrel@localhost:3306/pinsquirrel?allowPublicKeyRetrieval=true
 ```
 
 `apps/hono/.env.example` documents every variable the app reads; see

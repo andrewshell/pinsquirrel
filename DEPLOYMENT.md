@@ -165,7 +165,7 @@ services:
       # Only Caddy on this host should reach the app.
       - '127.0.0.1:8100:8100'
     environment:
-      - DATABASE_URL=mysql://pinsquirrel:pinsquirrel@mysql:3306/pinsquirrel
+      - DATABASE_URL=mysql://pinsquirrel:pinsquirrel@mysql:3306/pinsquirrel?allowPublicKeyRetrieval=true
       - NODE_ENV=production
       - BASE_URL=https://pinsquirrel.com
       # The app sits behind Caddy, which sets x-forwarded-for.
@@ -188,6 +188,11 @@ services:
 volumes:
   mysql_data:
 ```
+
+`allowPublicKeyRetrieval=true` lets the app log in to a MySQL server over a connection without
+TLS. Without it the login can fail with `PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED`, sometimes only after
+MySQL restarts. Use it only when the app and the database share a private network, as they do here.
+A connection with TLS does not need it; see [Managed MySQL with TLS](#managed-mysql-with-tls).
 
 Startup logs read `Running database migrations...` → `Database migrations completed
 successfully.` → `Starting PinSquirrel Hono application...`; a stop before the last line is a

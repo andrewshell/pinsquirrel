@@ -22,7 +22,7 @@ describe('DrizzleEmailChangeRepository - Integration Tests', () => {
 
   const TEST_DATABASE_URL =
     process.env.TEST_DATABASE_URL ||
-    'mysql://pinsquirrel:pinsquirrel@localhost:3306/pinsquirrel_test'
+    'mysql://pinsquirrel:pinsquirrel@localhost:3306/pinsquirrel_test?allowPublicKeyRetrieval=true'
 
   const inAnHour = () => new Date(Date.now() + 60 * 60 * 1000)
   const pause = () => new Promise(resolve => setTimeout(resolve, 200))
