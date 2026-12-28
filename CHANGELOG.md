@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.11.5](https://github.com/andrewshell/pinsquirrel/compare/v3.11.4...v3.11.5) (2026-12-28)
+
+
+### Bug Fixes
+
+* **docker:** update Node from 26.13.1 to 26.15.1 ([c5d9f1b](https://github.com/andrewshell/pinsquirrel/commit/c5d9f1b8405f883ee2ac703d1648d4e7aba00348))
+* **docker:** update Node from 26.13.1 to 26.15.1 ([afae680](https://github.com/andrewshell/pinsquirrel/commit/afae680b2a4a78d723558d07514557efe53df5b6))
+
 ## [3.11.4](https://github.com/andrewshell/pinsquirrel/compare/v3.11.3...v3.11.4) (2026-12-28)
 
 
