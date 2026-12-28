@@ -15,7 +15,9 @@ import {
   heavyTransaction,
   impatientDatabase,
   insertUser,
+  outcomeOf,
   transactionHolding,
+  untilHeld,
 } from '../test-fixtures.js'
 import { DrizzleOAuthAuthorizationCodeRepository } from './oauth-authorization-code.js'
 import { DrizzleOAuthClientRepository } from './oauth-client.js'
@@ -923,15 +925,15 @@ describe('DrizzleUserRepository - Integration Tests', () => {
         const changing = change(repository, seeded).catch(
           (error: unknown) => error
         )
-        await pause()
+        await untilHeld(testPool, holdUser, [seeded.userId])
         await first.query(holdUser, [seeded.userId])
         const secondHoldsToken = second.query(holdToken, [seeded.refresh.id])
         await pause()
         await first.rollback()
         await secondHoldsToken
-        await pause()
+        await untilHeld(testPool, holdUser, [seeded.userId])
         await second.query(holdUser, [seeded.userId])
-        const thrown = await Promise.race([changing, pause()])
+        const thrown = await outcomeOf(changing)
         await second.rollback()
 
         expect(thrown).toBeInstanceOf(WriteConflictError)

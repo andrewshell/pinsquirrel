@@ -10,7 +10,9 @@ import {
   heavyTransaction,
   impatientDatabase,
   insertUser,
+  outcomeOf,
   transactionHolding,
+  untilHeld,
 } from '../test-fixtures.js'
 import { oauthTokens } from '../schema/oauth-tokens.js'
 import { DrizzleOAuthClientRepository } from './oauth-client.js'
@@ -380,15 +382,15 @@ describe('DrizzleOAuthTokenRepository - Integration Tests', () => {
         await first.query(holdToken, [held.id])
 
         const revoking = revoke().catch((error: unknown) => error)
-        await pause()
+        await untilHeld(testPool, holdUser, [userId])
         await first.query(holdUser, [userId])
         const secondHoldsToken = second.query(holdToken, [held.id])
         await pause()
         await first.rollback()
         await secondHoldsToken
-        await pause()
+        await untilHeld(testPool, holdUser, [userId])
         await second.query(holdUser, [userId])
-        const thrown = await Promise.race([revoking, pause()])
+        const thrown = await outcomeOf(revoking)
         await second.rollback()
 
         expect(thrown).toBeInstanceOf(WriteConflictError)
@@ -672,23 +674,20 @@ describe('DrizzleOAuthTokenRepository - Integration Tests', () => {
     })
 
     it('should throw a write conflict, and leave the token to rotate later, when it loses a deadlock twice', async () => {
+      const holdToken = 'SELECT id FROM oauth_tokens WHERE id = ? FOR UPDATE'
+      const holdUser = 'SELECT id FROM users WHERE id = ? FOR UPDATE'
       const parent = await repository.create(token({ kind: 'refresh' }))
       const successors = successorsOf(parent)
       const rival = await heavierRival()
 
-      const rotating = repository.rotate(parent.id, successors)
-      await pause()
-      await rival.query('SELECT id FROM oauth_tokens WHERE id = ? FOR UPDATE', [
-        parent.id,
-      ])
-      await pause()
-      await rival.query('SELECT id FROM users WHERE id = ? FOR UPDATE', [
-        userId,
-      ])
-      const thrown = await Promise.race([
-        rotating.catch((error: unknown) => error),
-        pause(),
-      ])
+      const rotating = repository
+        .rotate(parent.id, successors)
+        .catch((error: unknown) => error)
+      await untilHeld(testPool, holdToken, [parent.id])
+      await rival.query(holdToken, [parent.id])
+      await untilHeld(testPool, holdUser, [userId])
+      await rival.query(holdUser, [userId])
+      const thrown = await outcomeOf(rotating)
       await rival.rollback()
 
       expect(thrown).toBeInstanceOf(WriteConflictError)
