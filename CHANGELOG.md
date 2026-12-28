@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.11.4](https://github.com/andrewshell/pinsquirrel/compare/v3.11.3...v3.11.4) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** update to Hono 5, mysql2 3.27 and current runtime packages ([37bbca8](https://github.com/andrewshell/pinsquirrel/commit/37bbca8229dea9e68eb7c48a5d9b6b6f5dacd03e))
+
 ## [3.11.3](https://github.com/andrewshell/pinsquirrel/compare/v3.11.2...v3.11.3) (2026-12-28)
 
 
