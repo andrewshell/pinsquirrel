@@ -1,6 +1,7 @@
 import { drizzle, type MySql2Database } from 'drizzle-orm/mysql2'
 import mysql, { type Pool, type PoolConnection } from 'mysql2/promise'
 import { onTestFinished } from 'vitest'
+import { hasDriverErrorCode } from './repositories/driver-error.js'
 
 /**
  * Row builders for the integration tests.
@@ -147,4 +148,45 @@ export async function transactionHolding(
     connection.release()
   })
   return connection
+}
+
+/**
+ * Wait until another transaction holds the row that `lockingRead` asks for.
+ *
+ * A test that stages a deadlock has to know the call it is testing has taken
+ * its lock. A fixed pause only guesses: when the call started late, the
+ * deadlock never formed and the test failed.
+ */
+export async function untilHeld(
+  pool: Pool,
+  lockingRead: string,
+  params: unknown[]
+): Promise<void> {
+  const deadline = Date.now() + 3000
+  while (Date.now() < deadline) {
+    try {
+      await pool.query(`${lockingRead} NOWAIT`, params)
+    } catch (error) {
+      if (hasDriverErrorCode(error, 'ER_LOCK_NOWAIT')) return
+      throw error
+    }
+    await new Promise(resolve => setTimeout(resolve, 10))
+  }
+  throw new Error(`Nothing took the lock: ${lockingRead}`)
+}
+
+/**
+ * What `operation` settled to, or a marker if it is still blocked, so that a
+ * test can fail on its assertion instead of waiting out a lock.
+ */
+export async function outcomeOf(operation: Promise<unknown>): Promise<unknown> {
+  let timer: NodeJS.Timeout | undefined
+  const blocked = new Promise(resolve => {
+    timer = setTimeout(() => resolve('still blocked'), 3000)
+  })
+  try {
+    return await Promise.race([operation, blocked])
+  } finally {
+    clearTimeout(timer)
+  }
 }

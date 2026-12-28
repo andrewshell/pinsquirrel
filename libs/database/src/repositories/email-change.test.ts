@@ -8,7 +8,9 @@ import {
   heavyTransaction,
   impatientDatabase,
   insertUser,
+  outcomeOf,
   transactionHolding,
+  untilHeld,
 } from '../test-fixtures.js'
 import { DrizzleEmailChangeRepository } from './email-change.js'
 import { DrizzlePasswordResetRepository } from './password-reset.js'
@@ -198,15 +200,15 @@ describe('DrizzleEmailChangeRepository - Integration Tests', () => {
       const confirming = repository
         .confirm('link')
         .catch((error: unknown) => error)
-      await pause()
+      await untilHeld(testPool, holdUser, [userId])
       await first.query(holdUser, [userId])
       const secondHoldsChange = second.query(holdChange, ['link'])
       await pause()
       await first.rollback()
       await secondHoldsChange
-      await pause()
+      await untilHeld(testPool, holdUser, [userId])
       await second.query(holdUser, [userId])
-      const thrown = await Promise.race([confirming, pause()])
+      const thrown = await outcomeOf(confirming)
       await second.rollback()
 
       expect(thrown).toBeInstanceOf(WriteConflictError)
