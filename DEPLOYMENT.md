@@ -49,6 +49,10 @@ Then the next root release publishes the version. When only hidden-type commits 
 a release by adding a `Release-As: X.Y.Z` footer to a commit (see the release-please
 documentation).
 
+Dependency updates land as `chore(deps)`, so they wait for the next feature or fix. To release them
+sooner, merge a `fix(deps)` commit that names them. It opens the release pull request and puts them
+in the changelog.
+
 ### One-time setup
 
 - In the repository settings, create the environment `release` and limit its deployment branches
