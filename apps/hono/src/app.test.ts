@@ -51,6 +51,25 @@ describe('request log', () => {
     expect(logged).toContain('/reset-password/')
     expect(logged).not.toContain('secret-token-123')
   })
+
+  it.each([
+    ['GET', '/signin', '/signin'],
+    ['GET', '/reset-password/secret-token-123', '/reset-password/:token'],
+    // The consent screen guards `/oauth/*` after this route is registered.
+    ['POST', '/oauth/token', '/oauth/token'],
+    // Answered by the guard on `/pins/*`, before the page's own handler.
+    ['GET', '/pins', '/pins'],
+    ['GET', '/no-such-page', '/*'],
+  ])('names the route behind %s %s', async (method, path, route) => {
+    validateResetToken.mockResolvedValue(true)
+
+    await app.request(path, { method })
+
+    expect(info).toHaveBeenCalledWith(
+      expect.objectContaining({ method, route }),
+      'request'
+    )
+  })
 })
 
 describe('request body limit', () => {

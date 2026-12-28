@@ -60,7 +60,7 @@ function tokenFor(resource: string) {
 }
 
 describe('mcp route auth', () => {
-  let app: Hono
+  let app: Hono<{ Variables: { auth: unknown } }>
   let seenAuth: unknown
 
   beforeEach(() => {

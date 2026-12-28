@@ -3,12 +3,6 @@ import type { AuthInfo } from '@modelcontextprotocol/sdk/server/auth/types.js'
 import { oauthAuth, getOAuthPrincipal } from '../middleware/oauth-auth.js'
 import type { ProtectedResourceConfig } from '../lib/config.js'
 
-declare module 'hono' {
-  interface ContextVariableMap {
-    auth: AuthInfo
-  }
-}
-
 /**
  * `resource` is the protected resource this endpoint is: its metadata document
  * is what the 401 advertises, and it is the audience a token has to be bound
@@ -35,7 +29,7 @@ export function mcpAuth(resource: ProtectedResourceConfig): MiddlewareHandler {
         clientId: principal.clientId,
         scopes: principal.scopes,
         extra: { user: principal.user },
-      })
+      } satisfies AuthInfo)
       await next()
     })
 }

@@ -40,10 +40,7 @@ interface OAuthAuthVariables {
   oauthPrincipal: OAuthPrincipal | undefined
 }
 
-declare module 'hono' {
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-  interface ContextVariableMap extends OAuthAuthVariables {}
-}
+type OAuthAuthEnv = { Variables: OAuthAuthVariables }
 
 type Failure = { error: 'invalid_token'; error_description: string }
 
@@ -108,7 +105,7 @@ export function oauthAuth(
       scopes: verified.scopes,
       rawToken: extracted,
       resource,
-    })
+    } satisfies OAuthPrincipal)
     await next()
   }
 }
@@ -153,7 +150,7 @@ export function requireScope(scope: string): MiddlewareHandler {
  * condition to handle.
  */
 export function getOAuthPrincipal(c: Context): OAuthPrincipal {
-  const principal = c.get('oauthPrincipal')
+  const principal = (c as Context<OAuthAuthEnv>).get('oauthPrincipal')
   if (!principal) {
     throw new Error(
       'getOAuthPrincipal() called on a route that is not behind oauthAuth()'

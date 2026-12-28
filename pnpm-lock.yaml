@@ -21,7 +21,7 @@ overrides:
   tsup>esbuild: ^0.28.1
   bundle-require>esbuild: ^0.28.1
   follow-redirects: '>=1.16.2'
-  hono: ^4.13.26
+  hono: ^5.0.5
   ws: ^8.23.0
 
 importers:
@@ -63,7 +63,7 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: '>=2.1.8'
-        version: 2.2.0(hono@4.13.28)
+        version: 2.2.0(hono@5.0.6)
       '@pinsquirrel/crypto':
         specifier: workspace:*
         version: link:../../libs/crypto
@@ -86,8 +86,8 @@ importers:
         specifier: ^18.0.10
         version: 18.0.10
       hono:
-        specifier: ^4.13.26
-        version: 4.13.28
+        specifier: ^5.0.5
+        version: 5.0.6
     devDependencies:
       '@tailwindcss/cli':
         specifier: ^4.3.5
@@ -154,13 +154,13 @@ importers:
     dependencies:
       '@hono/mcp':
         specifier: ^0.4.2
-        version: 0.4.3(@modelcontextprotocol/sdk@1.32.3(supports-color@11.0.0)(zod@4.6.7))(hono-rate-limiter@0.5.4(hono@4.13.28))(hono@4.13.28)(zod@4.6.7)
+        version: 0.4.3(@modelcontextprotocol/sdk@1.32.3(supports-color@11.0.0)(zod@4.6.7))(hono-rate-limiter@0.5.4(hono@5.0.6))(hono@5.0.6)(zod@4.6.7)
       '@hono/node-server':
         specifier: '>=2.1.8'
-        version: 2.2.0(hono@4.13.28)
+        version: 2.2.0(hono@5.0.6)
       '@hono/zod-openapi':
         specifier: ^1.7.0
-        version: 1.7.1(hono@4.13.28)(zod@4.6.7)
+        version: 1.7.1(hono@5.0.6)(zod@4.6.7)
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.3
         version: 1.32.3(supports-color@11.0.0)(zod@4.6.7)
@@ -187,7 +187,7 @@ importers:
         version: link:../../libs/ui
       '@scalar/hono-api-reference':
         specifier: ^0.12.34
-        version: 0.12.34(hono@4.13.28)
+        version: 0.12.34(hono@5.0.6)
       dotenv:
         specifier: ^18.0.10
         version: 18.0.10
@@ -195,8 +195,8 @@ importers:
         specifier: 1.0.0-rc.5
         version: 1.0.0-rc.5(@types/pg@8.15.5)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.16.3)(zod@4.6.7)
       hono:
-        specifier: ^4.13.26
-        version: 4.13.28
+        specifier: ^5.0.5
+        version: 5.0.6
       mailgun.js:
         specifier: ^14.1.2
         version: 14.1.2(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
@@ -431,8 +431,8 @@ importers:
   libs/ui:
     dependencies:
       hono:
-        specifier: ^4.13.26
-        version: 4.13.28
+        specifier: ^5.0.5
+        version: 5.0.6
     devDependencies:
       '@types/node':
         specifier: ^26.6.12
@@ -706,7 +706,7 @@ packages:
     resolution: {integrity: sha512-JFtF+FnYlDDS+u9+fLM+YgUpJCMm90X4r6OFL9lcVBwkCutIhmne1tkBn7ZfAwQzXq88dTF2c41+OGXwZu3XIw==}
     peerDependencies:
       '@modelcontextprotocol/sdk': ^1.32.2
-      hono: ^4.13.26
+      hono: ^5.0.5
       hono-rate-limiter: ^0.5.4
       zod: ^3.25.0 || ^4.0.0
 
@@ -714,19 +714,19 @@ packages:
     resolution: {integrity: sha512-eRiJ2DMgLE5RPSUmU/MApJpXf5TqK3RnGdqXldPExzX/90FdXN4o92r4TDSXowMSEJ6HSNJB6XfBiuiGsqdP4g==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
-      hono: ^4.13.26
+      hono: ^5.0.5
 
   '@hono/zod-openapi@1.7.1':
     resolution: {integrity: sha512-gUPCziW7Aq+t2W1axxj4q6KtJGTiRCuNVEf0WIofAbgFKmyorBWXxpgxfbaHosbWkQZDGmXJ0Rd53swdD1lvkA==}
     engines: {node: '>=16.0.0'}
     peerDependencies:
-      hono: ^4.13.26
+      hono: ^5.0.5
       zod: ^4.0.0
 
   '@hono/zod-validator@0.9.3':
     resolution: {integrity: sha512-QSFMEU++rM9Y8RYI1KWR7kvHEgC/uIRHsVDYijJ8I1VIyCz9H4nv/x6gC05WhYJeJ5340cgbS9HqD/cpxBv13Q==}
     peerDependencies:
-      hono: ^4.13.26
+      hono: ^5.0.5
       zod: ^3.25.0 || ^4.0.0
 
   '@humanfs/core@0.19.2':
@@ -1279,7 +1279,7 @@ packages:
     resolution: {integrity: sha512-xb7PUdh0rxoEGRNoA7ymd2OxNzRoTIiBOBxa/nvzeyjgatXki1OqJxoj1of/Q/E+ZyX77pAvAeEwPUpTK0N9WA==}
     engines: {node: '>=22'}
     peerDependencies:
-      hono: ^4.13.26
+      hono: ^5.0.5
 
   '@scalar/schemas@0.25.0':
     resolution: {integrity: sha512-JszcFZLq1K5S5TogXQOWl5JZVwJCCuIv1nADZ4/9ovoR+UVLW0JqgUaNJ4qtHiYvW9U+uXRyYFVlh3xMkMpq5w==}
@@ -1747,6 +1747,7 @@ packages:
 
   drizzle-kit@1.0.0-rc.5:
     resolution: {integrity: sha512-8glQN7iFK3e1aOIoRit1NtslcsqE/rnlqNw/1jUC5Ph4RFVh/E5Jricxd6Nu2ugj2HlFZlZ6O4006AwqJ9e24g==}
+    hasBin: true
     peerDependencies:
       drizzle-orm: '>=1.0.0-rc.5'
     peerDependenciesMeta:
@@ -1970,6 +1971,7 @@ packages:
 
   eslint-config-prettier@10.2.0:
     resolution: {integrity: sha512-cHIX3FC55lfB6ZTW6Gim/z4/y5kXu+GMGvlU8TJ6QzZFMs3M4SPiUvTx1jp8F7lE/hPv0pXAB3J7AcBo/DINvA==}
+    hasBin: true
     peerDependencies:
       eslint: '>=7.0.0'
 
@@ -2002,6 +2004,7 @@ packages:
   eslint@10.17.0:
     resolution: {integrity: sha512-R1P81bAAOJ6qFbOHejCVcrTNSYJkXGLeCbl5Uv6nCUmJwZ5VhCMp/69aFerVxFLe2hfD14vudMFsI9JeLmoMgQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+    hasBin: true
     peerDependencies:
       jiti: '*'
     peerDependenciesMeta:
@@ -2179,15 +2182,15 @@ packages:
   hono-rate-limiter@0.5.4:
     resolution: {integrity: sha512-P3/cscAmz1hA+MuM+Hn9gP/EyO2zWv2aXIFkVYuLZkPzrPa4oaWdVCS94vyDlsNBgeMnE/Hr2+LznIKQxrF0ng==}
     peerDependencies:
-      hono: ^4.13.26
+      hono: ^5.0.5
       unstorage: ^1.17.3
     peerDependenciesMeta:
       unstorage:
         optional: true
 
-  hono@4.13.28:
-    resolution: {integrity: sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==}
-    engines: {node: '>=16.9.0'}
+  hono@5.0.6:
+    resolution: {integrity: sha512-1mYlei4WmYX7vg/+hN1Ok4MLmC2U6quQBOG4xBfwVIuAzmfWMckdF8N7oNqRNZrsGLF7iuhMvvxt660gf/C5SQ==}
+    engines: {node: '>=22.12.0'}
 
   hookified@1.15.1:
     resolution: {integrity: sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg==}
@@ -2875,6 +2878,7 @@ packages:
   tsup@9.0.0:
     resolution: {integrity: sha512-DHgb0bfo2gFKybOa8dRFMiHSqzWWhMkfNK0f902VVquWQtDBWExNgidHszjjDKaFd12pWPgzumpWf9nGr3gzFg==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
+    hasBin: true
     peerDependencies:
       '@microsoft/api-extractor': ^7.36.0
       '@swc/core': ^1
@@ -2994,6 +2998,7 @@ packages:
   vitest@5.1.2:
     resolution: {integrity: sha512-VIa2wXV208WraXUbzH+dQUrGcFpPuaiRA8HlhXS8R6/sy9cynw6OMqGj8fmAlH1hot7huTCtWUE14+FdXU3eLw==}
     engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
+    hasBin: true
     peerDependencies:
       '@edge-runtime/vm': '*'
       '@opentelemetry/api': ^1.9.0
@@ -3246,29 +3251,29 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@hono/mcp@0.4.3(@modelcontextprotocol/sdk@1.32.3(supports-color@11.0.0)(zod@4.6.7))(hono-rate-limiter@0.5.4(hono@4.13.28))(hono@4.13.28)(zod@4.6.7)':
+  '@hono/mcp@0.4.3(@modelcontextprotocol/sdk@1.32.3(supports-color@11.0.0)(zod@4.6.7))(hono-rate-limiter@0.5.4(hono@5.0.6))(hono@5.0.6)(zod@4.6.7)':
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.3(supports-color@11.0.0)(zod@4.6.7)
-      hono: 4.13.28
-      hono-rate-limiter: 0.5.4(hono@4.13.28)
+      hono: 5.0.6
+      hono-rate-limiter: 0.5.4(hono@5.0.6)
       pkce-challenge: 5.0.1
       zod: 4.6.7
 
-  '@hono/node-server@2.2.0(hono@4.13.28)':
+  '@hono/node-server@2.2.0(hono@5.0.6)':
     dependencies:
-      hono: 4.13.28
+      hono: 5.0.6
 
-  '@hono/zod-openapi@1.7.1(hono@4.13.28)(zod@4.6.7)':
+  '@hono/zod-openapi@1.7.1(hono@5.0.6)(zod@4.6.7)':
     dependencies:
       '@asteasolutions/zod-to-openapi': 9.1.0(zod@4.6.7)
-      '@hono/zod-validator': 0.9.3(hono@4.13.28)(zod@4.6.7)
-      hono: 4.13.28
+      '@hono/zod-validator': 0.9.3(hono@5.0.6)(zod@4.6.7)
+      hono: 5.0.6
       openapi3-ts: 4.6.1
       zod: 4.6.7
 
-  '@hono/zod-validator@0.9.3(hono@4.13.28)(zod@4.6.7)':
+  '@hono/zod-validator@0.9.3(hono@5.0.6)(zod@4.6.7)':
     dependencies:
-      hono: 4.13.28
+      hono: 5.0.6
       zod: 4.6.7
 
   '@humanfs/core@0.19.2':
@@ -3320,7 +3325,7 @@ snapshots:
 
   '@modelcontextprotocol/sdk@1.32.3(supports-color@11.0.0)(zod@4.6.7)':
     dependencies:
-      '@hono/node-server': 2.2.0(hono@4.13.28)
+      '@hono/node-server': 2.2.0(hono@5.0.6)
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       content-type: 1.0.5
@@ -3330,7 +3335,7 @@ snapshots:
       eventsource-parser: 3.1.1
       express: 5.3.0(supports-color@11.0.0)
       express-rate-limit: 8.7.1(express@5.3.0(supports-color@11.0.0))(supports-color@11.0.0)
-      hono: 4.13.28
+      hono: 5.0.6
       jose: 6.2.13
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.1
@@ -3616,10 +3621,10 @@ snapshots:
 
   '@scalar/helpers@0.21.5': {}
 
-  '@scalar/hono-api-reference@0.12.34(hono@4.13.28)':
+  '@scalar/hono-api-reference@0.12.34(hono@5.0.6)':
     dependencies:
       '@scalar/client-side-rendering': 0.4.33
-      hono: 4.13.28
+      hono: 5.0.6
 
   '@scalar/schemas@0.25.0':
     dependencies:
@@ -4420,11 +4425,11 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  hono-rate-limiter@0.5.4(hono@4.13.28):
+  hono-rate-limiter@0.5.4(hono@5.0.6):
     dependencies:
-      hono: 4.13.28
+      hono: 5.0.6
 
-  hono@4.13.28: {}
+  hono@5.0.6: {}
 
   hookified@1.15.1: {}
 

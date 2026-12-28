@@ -4,6 +4,7 @@ import { serveStatic } from '@hono/node-server/serve-static'
 import { bodyLimit } from 'hono/body-limit'
 import { except } from 'hono/combine'
 import { csrf } from 'hono/csrf'
+import { matchedRoutes } from 'hono/route'
 import { isEmbedRequest } from './lib/embed'
 import { logger } from './lib/logger.js'
 
@@ -42,13 +43,16 @@ import { securityHeaders } from './middleware/security-headers'
 const app = new Hono()
 
 // Middleware
-app.use('*', async (c, next) => {
+app.use('*', async (c: Context, next) => {
   const start = Date.now()
   await next()
+  // The pattern, never the path: some paths carry a password-reset token.
+  // `routePath(c)` would name this middleware's own `/*` here.
+  const route = matchedRoutes(c).findLast(r => !r.path.endsWith('*'))
   logger.info(
     {
       method: c.req.method,
-      route: c.req.routePath,
+      route: route?.path ?? '/*',
       status: c.res.status,
       duration: Date.now() - start,
     },

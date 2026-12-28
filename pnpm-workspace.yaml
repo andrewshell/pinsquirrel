@@ -24,5 +24,5 @@ overrides:
   tsup>esbuild: ^0.28.1
   bundle-require>esbuild: ^0.28.1
   follow-redirects: '>=1.16.2'
-  hono: ^4.13.26
+  hono: ^5.0.5
   ws: ^8.23.0
